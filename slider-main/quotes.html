@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quotes with Stable Photos</title>
+<link rel="stylesheet" href="./css/quotes.css">
+</head>
+<body>
+  <h1>Quotes</h1>
+  <section id="s1"></section>
+
+  <script>
+    const quotes = [
+      { text:"The only limit to our realization of tomorrow is our doubts of today.", author:"Franklin D. Roosevelt", photo:"https://picsum.photos/seed/roosevelt/300/200"},
+      { text:"Do what you can, with what you have, where you are.", author:"Theodore Roosevelt", photo:"https://picsum.photos/seed/theodore/300/200"},
+      { text:"Success is not final, failure is not fatal: It is the courage to continue that counts.", author:"Winston Churchill", photo:"https://picsum.photos/seed/churchill/300/200"},
+      { text:"The best way to predict the future is to invent it.", author:"Alan Kay", photo:"https://picsum.photos/seed/alan/300/200"},
+      { text:"In the middle of every difficulty lies opportunity.", author:"Albert Einstein", photo:"https://picsum.photos/seed/einstein/300/200"}
+    ];
+
+    document.getElementById("s1").innerHTML = quotes.map(q => `
+      <article class="quote-card">
+        <img src="${q.photo}" alt="${q.author}">
+        <p class="text">${q.text}</p>
+        <div class="author">— ${q.author}</div>
+      </article>
+    `).join("");
+  </script>
+  <script src="./js/quotes.js"></script>
+</body>
+</html>
